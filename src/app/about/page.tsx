@@ -147,7 +147,7 @@ export default function AboutPage() {
               <p className="text-base md:text-lg text-neutral-300 leading-relaxed font-normal bg-brand-navy-900/60 p-6 rounded-2xl border border-brand-navy-800">
                 {locale === 'id'
                   ? 'Menjadi produsen dan pemasok pasir silika olahan berkualitas premium terkemuka di Indonesia, yang dikenal karena keunggulan, inovasi, keberlanjutan, dan layanan yang andal di pasar domestik maupun internasional.'
-                  : 'To become Indonesia’s leading producer and supplier of premium quality processed silica sand, recognized for excellence, innovation, sustainability, and reliable service in both domestic and international markets.'}
+                  : 'To be Indonesia’s leading name in premium silica, setting the benchmark for quality, innovation, sustainability, and excellence.'}
               </p>
             </div>
             
@@ -218,7 +218,7 @@ export default function AboutPage() {
                 title_id: 'Integritas',
                 title_en: 'Integrity',
                 desc_id: 'Menjalankan bisnis dengan jujur, beretika, dan transparan.',
-                desc_en: 'We conduct business honestly, ethically, and transparently.'
+                desc_en: 'We conduct our business with honesty, transparency, accountability, and the highest ethical standards.'
               },
               {
                 title_id: 'Kualitas',

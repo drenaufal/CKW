@@ -1092,7 +1092,7 @@ export default function AdminPage() {
                   <div className="grid md:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                        Kadar Silika (SiO2)
+                        Kadar Silika (SiO₂)
                       </label>
                       <input
                         type="text"
@@ -1104,7 +1104,7 @@ export default function AdminPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                        Kadar Besi (Fe2O3)
+                        Kadar Besi (Fe₂O₃)
                       </label>
                       <input
                         type="text"
