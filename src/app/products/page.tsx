@@ -105,12 +105,12 @@ Inquiry & Sales: sales@cempagakaryawijaya.com | +62 536 4230046
                   <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
                     {product.assaySiO2 && (
                       <span className="px-2.5 py-1 bg-brand-navy-950/90 text-brand-gold-400 font-mono font-bold text-xs rounded-lg backdrop-blur-sm shadow border border-brand-navy-800">
-                        SiO2 {product.assaySiO2}
+                        SiO₂ {product.assaySiO2}
                       </span>
                     )}
                     {product.assayFe2O3 && (
                       <span className="px-2.5 py-1 bg-white/90 text-neutral-900 font-mono font-semibold text-xs rounded-lg backdrop-blur-sm shadow">
-                        Fe2O3 {product.assayFe2O3}
+                        Fe₂O₃ {product.assayFe2O3}
                       </span>
                     )}
                   </div>
