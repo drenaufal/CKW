@@ -28,8 +28,8 @@ export default function SpecificationsPage() {
       icon: Sparkles,
       title_id: 'Pasir Silika Murni (Purified Silica Sand)',
       title_en: 'Purified Silica Sand',
-      desc_id: 'Kadar SiO2 tinggi dengan oksida pengotor minimal.',
-      desc_en: 'High SiO2 content with minimal oxide impurities.'
+      desc_id: 'Kadar SiO₂ tinggi dengan oksida pengotor minimal.',
+      desc_en: 'High SiO₂ content with minimal oxide impurities.'
     },
     {
       num: '03',
@@ -64,8 +64,8 @@ export default function SpecificationsPage() {
       icon: FlaskConical,
       title_id: 'Komposisi Kimia',
       title_en: 'Chemical composition',
-      desc_id: 'Kadar SiO2, Fe2O3, Al2O3, TiO2, dan LOI.',
-      desc_en: 'Assay levels of SiO2, Fe2O3, Al2O3, TiO2, and LOI.'
+      desc_id: 'Kadar SiO₂, Fe₂O₃, AI₂O₃, TiO₂, dan LOI.',
+      desc_en: 'Assay levels of SiO₂, Fe₂O₃, AI₂O₃, TiO₂, and LOI.'
     },
     {
       num: '02',
@@ -73,7 +73,7 @@ export default function SpecificationsPage() {
       title_id: 'Distribusi Ukuran Partikel',
       title_en: 'Particle size distribution',
       desc_id: 'Mesh 30–100, 40–120, AFS fineness, dll.',
-      desc_en: 'Mesh 30–100, 40–120, AFS fineness, etc.'
+      desc_en: 'Mesh 24 to 140, Mesh 30 to 140, Mesh 40 to 140, AFS fineness, and as per the special requests of the clients.'
     },
     {
       num: '03',
@@ -81,7 +81,7 @@ export default function SpecificationsPage() {
       title_id: 'Kandungan Kelembapan',
       title_en: 'Moisture content',
       desc_id: 'Kering oven/kiln (≤ 0.1% - 0.2%) atau lembap alami.',
-      desc_en: 'Kiln/oven dried (≤ 0.1% - 0.2%) or semi-wet natural moisture.'
+      desc_en: '3.0% to 5.0% washed cleaned natural mositure content.'
     },
     {
       num: '04',

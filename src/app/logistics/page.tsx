@@ -157,7 +157,7 @@ export default function LogisticsPage() {
                 </div>
 
                 <h3 className="font-display font-bold text-xl md:text-2xl text-brand-navy-950 mb-4">
-                  {locale === 'id' ? 'Produk Jadi' : 'Finished Products'}
+                  {locale === 'id' ? 'Produk Jadi' : 'Finished Product Delivery & Distribution'}
                 </h3>
 
                 <div className="space-y-4">

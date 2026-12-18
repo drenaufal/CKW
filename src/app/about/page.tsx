@@ -192,40 +192,34 @@ export default function AboutPage() {
                 desc_en: 'We conduct our business with honesty, transparency, accountability, and the highest ethical standards.'
               },
               {
+                title_id: 'Peningkatan Berkelanjutan',
+                title_en: 'Excellence',
+                desc_id: 'Terus berinvestasi dalam teknologi pengolahan modern, pengembangan SDM, dan keunggulan operasional.',
+                desc_en: 'We are committed to delivering superior product quality and consistently exceeding industry and customer expectations.'
+              },              
+              {
                 title_id: 'Kualitas',
-                title_en: 'Quality',
+                title_en: 'Reliability',
                 desc_id: 'Berkomitmen menghadirkan produk yang secara konsisten memenuhi atau melampaui harapan pelanggan.',
-                desc_en: 'We are committed to delivering products that consistently meet or exceed customer expectations.'
+                desc_en: 'We honour our commitments through dependable supply, consistent performance, and professional service.'
               },
               {
                 title_id: 'Keamanan (K3)',
-                title_en: 'Safety',
+                title_en: 'Safety & Sustainability',
                 desc_id: 'Memprioritaskan keselamatan dan kesejahteraan karyawan, kontraktor, dan pengunjung di area operasional.',
-                desc_en: 'We prioritize the safety and wellbeing of our employees, contractors, and visitors.'
+                desc_en: 'We prioritise the wellbeing of our people, protect the environment, and operate responsibly for the benefit of future generations'
               },
               {
                 title_id: 'Keandalan',
-                title_en: 'Reliability',
+                title_en: 'Teamwork',
                 desc_id: 'Menyediakan pasokan stabil yang dapat diandalkan dan memastikan pengiriman tepat waktu untuk setiap pelanggan.',
-                desc_en: 'We strive to provide dependable supply and timely delivery for every customer.'
+                desc_en: 'We foster collaboration, mutual respect, and shared responsibility, recognising that our people are fundamental to our success.'
               },
               {
                 title_id: 'Kerja Sama',
-                title_en: 'Teamwork',
+                title_en: 'Innovation & Continuous Improvement ',
                 desc_id: 'Percaya bahwa kolaborasi erat dan sikap saling menghormati menciptakan kesuksesan yang berkelanjutan.',
-                desc_en: 'We believe collaboration and mutual respect create lasting success.'
-              },
-              {
-                title_id: 'Peningkatan Berkelanjutan',
-                title_en: 'Continuous Improvement',
-                desc_id: 'Terus berinvestasi dalam teknologi pengolahan modern, pengembangan SDM, dan keunggulan operasional.',
-                desc_en: 'We continually invest in technology, people, and operational excellence.'
-              },
-              {
-                title_id: 'Fokus Pelanggan',
-                title_en: 'Customer Focus',
-                desc_id: 'Kepuasan pelanggan adalah inti dari semua aktivitas bisnis yang kami lakukan.',
-                desc_en: 'Customer satisfaction is at the center of everything we do.'
+                desc_en: 'We embrace innovation, invest in technology and people, and continuously improve our processes to achieve operational excellence.'
               }
             ].map((val, idx) => (
               <div key={idx} className="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
