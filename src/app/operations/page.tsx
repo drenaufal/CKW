@@ -125,7 +125,7 @@ export default function OperationsPage() {
       num: '12',
       icon: FlaskConical,
       title_id: 'Fasilitas Pengendalian Mutu (QC Laboratory)',
-      title_en: 'Quality control facilities'
+      title_en: 'Quality testing lab & control facilities'
     }
   ];
 
@@ -316,44 +316,44 @@ export default function OperationsPage() {
               <h3 className="font-display font-bold text-2xl md:text-3xl text-white mb-3">
                 {locale === 'id' 
                   ? 'Tujuan & Proses Pengolahan Pasir Silika' 
-                  : 'Our Operations & Processing Techniques'}
+                  : 'Operations & Processing Techniques'}
               </h3>
               <p className="text-neutral-300 text-sm md:text-base leading-relaxed max-w-4xl">
                 {locale === 'id'
                   ? 'Tujuan utama PT. Cempaga Karya Wijaya adalah menghasilkan produk pasir silika yang konsisten dan berkualitas tinggi melalui teknik pengolahan yang canggih.'
-                  : 'The primary objective of PT. Cempaga Karya Wijaya is to produce consistent, high-quality silica sand products through advanced processing techniques.'}
+                  : 'At PT. Cempaga Karya Wijaya, we are committed to producing high-quality processed silica sand through carefully controlled processing techniques and stringent quality management at every stage of production. Our processing operations are designed to enhance product quality, ensure consistency, and deliver silica sand that meets the specific requirements of our customers across various industrial applications.'}
               </p>
             </div>
 
             <div>
               <h4 className="font-display font-semibold text-lg text-brand-gold-400 mb-4">
-                {locale === 'id' ? 'Rangkaian proses kami meliputi:' : 'Our process includes:'}
+                {locale === 'id' ? 'Rangkaian proses kami meliputi:' : 'Our production process involves the following key stages:'}
               </h4>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
                   {
                     id: 'Pencampuran pasir silika premium asal Kalimantan Tengah dengan pasir silika lokal pilihan dari wilayah Rembang.',
-                    en: 'Blending premium silica sand sourced from Central Kalimantan with selected local silica sand from the Rembang region.'
+                    en: 'Raw Material Blending – Combining premium-quality silica sand sourced from Central Kalimantan with carefully selected local silica sand from the Rembang region to achieve the desired product characteristics.'
                   },
                   {
                     id: 'Pencucian untuk menghilangkan kotoran dan lempung.',
-                    en: 'Washing to remove impurities.'
+                    en: 'Washing – Removing clay, dirt, and other unwanted impurities through a controlled washing process.'
                   },
                   {
                     id: 'Pemurnian untuk mencapai kualitas silika yang lebih tinggi.',
-                    en: 'Purification to achieve higher silica quality.'
+                    en: 'Purification – Further processing to improve silica quality and reduce residual impurities in accordance with the required product specifications.'
                   },
                   {
                     id: 'Pemisahan ukuran dan pemilahan (grading) presisi sesuai spesifikasi pelanggan.',
-                    en: 'Precise sizing and grading according to customer specifications.'
+                    en: 'Sizing & Grading – Precisely classifying silica sand into different particle sizes and grades to meet individual customer requirements.'
                   },
                   {
                     id: 'Pengendalian mutu (quality control) di setiap tahap produksi.',
-                    en: 'Quality control throughout every stage of production.'
+                    en: 'Quality Control – Conducting quality checks throughout the production process to maintain product consistency and ensure compliance with agreed specifications.'
                   },
                   {
                     id: 'Pengiriman produk jadi langsung kepada pelanggan.',
-                    en: 'Delivery of finished products directly to customers.'
+                    en: 'Product Handling & Delivery – Preparing finished products for dispatch and coordinating delivery to customers in domestic and international markets.'
                   }
                 ].map((step, idx) => (
                   <div key={idx} className="bg-brand-navy-900/80 border border-brand-navy-800 p-4 rounded-xl flex items-start gap-3">
@@ -368,12 +368,12 @@ export default function OperationsPage() {
 
             <div className="pt-6 border-t border-brand-navy-800/80 bg-brand-navy-900/50 p-6 rounded-2xl border">
               <span className="text-xs font-bold text-brand-gold-400 uppercase tracking-wider block mb-2">
-                {locale === 'id' ? 'Kemitraan Bahan Baku Terjamin' : 'Raw Material Supply Agreement'}
+                {locale === 'id' ? 'Kemitraan Bahan Baku Terjamin' : 'Reliable Raw Material Supply'}
               </span>
               <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
                 {locale === 'id'
                   ? 'Perusahaan mempertahankan perjanjian pasokan bahan baku jangka panjang dengan PT. Cempaga Surya Timur, sebuah perusahaan penambangan pasir silika terkemuka di Kalimantan Tengah. Pemilik PT. Cempaga Surya Timur juga merupakan pemegang saham di PT. Cempaga Karya Wijaya, memastikan akses yang aman, andal, dan berkelanjutan terhadap sumber daya pasir silika premium.'
-                  : 'The company maintains a long-term raw material supply agreement with PT. Cempaga Surya Timur, a reputable silica sand mining company in Central Kalimantan. The owners of PT. Cempaga Surya Timur are also shareholders in PT. Cempaga Karya Wijaya, ensuring secure, reliable, and sustainable access to premium silica sand resources.'}
+                  : 'PT. Cempaga Karya Wijaya maintains a long-term raw material supply agreement with PT. Cempaga Surya Timur, an established silica sand mining company in Central Kalimantan. The two companies also share common shareholders, providing an additional foundation for business alignment and operational coordination. This strategic relationship supports the companys access to a consistent supply of quality silica sand and strengthens its ability to plan production and fulfil customer requirements reliably. Through this supply arrangement, PT. Cempaga Karya Wijaya aims to maintain a dependable raw material supply base to support its production capacity, business growth, and long-term customer commitments.'}
               </p>
             </div>
           </div>
