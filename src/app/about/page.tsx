@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   CheckCircle2, Target, Eye, ShieldCheck, MapPin,
   Droplets, Wind, Leaf, FileCheck2, Recycle, Quote, ArrowRight, Sparkles, Handshake
@@ -10,6 +10,7 @@ import Link from 'next/link';
 
 export default function AboutPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('about');
 
   const environmentalPillars = [
     {
@@ -70,15 +71,13 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Profil & Landasan Perusahaan' : 'Corporate Identity & Values'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Tentang PT. Cempaga Karya Wijaya' : 'About PT. Cempaga Karya Wijaya'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-2xl mx-auto text-sm md:text-base">
-            {locale === 'id'
-              ? 'Menghubungkan standar pengolahan mineral internasional dengan potensi sumber daya pasir silika Indonesia.'
-              : 'Bridging international mineral processing standards with Indonesian natural silica resources.'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -93,23 +92,17 @@ export default function AboutPage() {
               <span>Rembang, Jawa Tengah</span>
             </div>
             <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900 mb-6 leading-tight">
-              {locale === 'id' ? 'Gambaran Umum Perusahaan' : 'Company Overview'}
+              {copy('overviewTitle')}
             </h2>
             <div className="space-y-4 text-neutral-600 leading-relaxed text-sm md:text-base">
               <p>
-                {locale === 'id' 
-                  ? 'PT. Cempaga Karya Wijaya adalah perusahaan pengolahan pasir silika modern yang didirikan untuk memenuhi permintaan yang terus meningkat akan pasir silika berkualitas premium di seluruh Indonesia dan pasar internasional.'
-                  : 'PT. Cempaga Karya Wijaya is a modern silica sand processing company established to serve the growing demand for premium quality silica sand throughout Indonesia and international markets.'}
+                {copy('overviewCompany')}
               </p>
               <p>
-                {locale === 'id'
-                  ? 'Berlokasi strategis di Rembang, Jawa Tengah, pabrik pengolahan kami yang baru dibangun menggabungkan teknologi pencucian, pemurnian, pencampuran, dan pemisahan ukuran yang canggih dengan jaringan logistik yang efisien untuk menghasilkan produk pasir silika berkualitas tinggi bagi berbagai aplikasi industri.'
-                  : 'Located strategically in Rembang, Central Java, our newly constructed processing plant combines advanced washing, purification, blending, and sizing technology with an efficient logistics network to deliver high-quality silica sand products for various industrial applications.'}
+                {copy('overviewPlant')}
               </p>
               <p>
-                {locale === 'id'
-                  ? 'Pabrik kami didirikan oleh tim manajemen berpengalaman dengan keahlian luas di bidang penambangan silika, pengolahan mineral, pemasaran domestik, dan ekspor internasional. Kombinasi pengetahuan teknis dan pengalaman operasional ini memungkinkan kami untuk secara konsisten memasok produk yang memenuhi persyaratan kualitas dari industri yang menuntut.'
-                  : 'Our plant has been established by an experienced management team with extensive expertise in silica mining, mineral processing, domestic marketing, and international exports. This combination of technical knowledge and operational experience enables us to consistently supply products that meet the quality requirements of demanding industries.'}
+                {copy('overviewTeam')}
               </p>
             </div>
           </div>
@@ -141,13 +134,11 @@ export default function AboutPage() {
                   <Eye size={24} />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-white">
-                  {locale === 'id' ? 'Visi Perusahaan' : 'Corporate Vision'}
+                  {copy('visionTitle')}
                 </h3>
               </div>
               <p className="text-base md:text-lg text-neutral-300 leading-relaxed font-normal bg-brand-navy-900/60 p-6 rounded-2xl border border-brand-navy-800">
-                {locale === 'id'
-                  ? 'Menjadi produsen dan pemasok pasir silika olahan berkualitas premium terkemuka di Indonesia, yang dikenal karena keunggulan, inovasi, keberlanjutan, dan layanan yang andal di pasar domestik maupun internasional.'
-                  : 'To be Indonesia’s leading name in premium silica, setting the benchmark for quality, innovation, sustainability, and excellence.'}
+                {copy('vision')}
               </p>
             </div>
             
@@ -157,39 +148,21 @@ export default function AboutPage() {
                   <Target size={24} />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-white">
-                  {locale === 'id' ? 'Misi Perusahaan' : 'Mission'}
+                  {copy('missionTitle')}
                 </h3>
               </div>
               <ul className="space-y-3.5">
                 {[
-                  {
-                    id: 'Menghasilkan produk pasir silika berkualitas tinggi yang secara konsisten memenuhi spesifikasi pelanggan.',
-                    en: 'To produce high-quality silica sand products that consistently meet customer specifications.'
-                  },
-                  {
-                    id: 'Membangun kemitraan jangka panjang melalui pasokan yang andal, jaminan kualitas, dan layanan profesional.',
-                    en: 'To establish long-term partnerships through reliable supply, quality assurance, and professional service.'
-                  },
-                  {
-                    id: 'Terus meningkatkan teknologi pengolahan dan efisiensi operasional.',
-                    en: 'To continuously improve processing technology and operational efficiency.'
-                  },
-                  {
-                    id: 'Menciptakan nilai berkelanjutan bagi pelanggan, pemegang saham, karyawan, dan masyarakat sekitar.',
-                    en: 'To create sustainable value for customers, shareholders, employees, and local communities.'
-                  },
-                  {
-                    id: 'Mendukung perkembangan industri Indonesia dengan menyediakan produk pasir silika kelas dunia.',
-                    en: 'To support Indonesia’s industrial development by providing world-class silica sand products.'
-                  },
-                  {
-                    id: 'Memperluas keberadaan kami di pasar ekspor regional dan global.',
-                    en: 'To expand our presence in regional and global export markets.'
-                  }
+                  copy('mission1'),
+                  copy('mission2'),
+                  copy('mission3'),
+                  copy('mission4'),
+                  copy('mission5'),
+                  copy('mission6')
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-brand-gold-400 shrink-0 mt-1" />
-                    <span className="text-neutral-300 text-sm leading-relaxed">{locale === 'id' ? item.id : item.en}</span>
+                    <span className="text-neutral-300 text-sm leading-relaxed">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -204,12 +177,10 @@ export default function AboutPage() {
               {locale === 'id' ? 'Etika Kerja & Budaya' : 'Work Ethics & Culture'}
             </span>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-neutral-900 mb-3">
-              {locale === 'id' ? 'Nilai-Nilai Inti (Core Values)' : 'Our Core Values'}
+              {copy('valuesTitle')}
             </h2>
             <p className="text-neutral-600 text-sm md:text-base">
-              {locale === 'id'
-                ? 'PT. Cempaga Karya Wijaya berpegang teguh pada 7 nilai inti organisasi:'
-                : 'PT. Cempaga Karya Wijaya firmly adheres to 7 organizational core values:'}
+              {copy('valuesIntro')}
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -283,12 +254,10 @@ export default function AboutPage() {
               <span>{locale === 'id' ? 'Keberlanjutan & Lingkungan Hidup' : 'Sustainability & Environmental Stewardship'}</span>
             </div>
             <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900 mb-4 tracking-tight">
-              {locale === 'id' ? 'Lingkungan, Keberlanjutan & Komitmen' : 'Environment, Sustainability & Commitment'}
+              {copy('sustainabilityTitle')}
             </h2>
             <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-              {locale === 'id'
-                ? 'PT. Cempaga Karya Wijaya berkomitmen terhadap pengelolaan lingkungan yang bertanggung jawab dan operasional industri yang berkelanjutan.'
-                : 'PT. Cempaga Karya Wijaya is committed to responsible environmental management and sustainable industrial operations.'}
+              {copy('sustainabilityIntro')}
             </p>
           </div>
 

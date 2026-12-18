@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   Factory, Gauge, Clock, Users, Zap, Layers, Filter, 
   Warehouse, Truck, FlaskConical, Building2, Coffee, 
@@ -11,6 +11,7 @@ import Link from 'next/link';
 
 export default function OperationsPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('operations');
 
   // Key Operational Capacity Metrics (Section 4: Kapasitas Operasional)
   const metrics = [
@@ -135,15 +136,13 @@ export default function OperationsPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070')] bg-cover bg-center opacity-15 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Kapasitas Produksi & Fasilitas' : 'Production Capacity & Facilities'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Kapasitas Operasional & Fasilitas Pabrik' : 'Operational Capacity & Processing Facilities'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'Fasilitas pabrik pengolahan PT. Cempaga Karya Wijaya telah dirancang untuk operasi yang efisien dan dapat diskalakan.'
-              : 'The facility has been designed for efficient and scalable operations.'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -159,7 +158,7 @@ export default function OperationsPage() {
                 <span>{locale === 'id' ? 'Bagian 1: Kapasitas Operasional' : 'Part 1: Operational Capacity'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Kapasitas Operasional' : 'Operational Capacity'}
+                {copy('capacityTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -171,14 +170,10 @@ export default function OperationsPage() {
           {/* Caption / Keterangan Resmi */}
           <div className="space-y-2 mb-8 text-neutral-600 text-sm md:text-base leading-relaxed">
             <p>
-              {locale === 'id'
-                ? 'Fasilitas ini telah dirancang untuk operasi yang efisien dan dapat diskalakan.'
-                : 'This facility has been designed for efficient and scalable operations.'}
+              {copy('capacityIntro')}
             </p>
             <p className="text-neutral-500 text-xs md:text-sm">
-              {locale === 'id'
-                ? 'Dirancang untuk operasional berkepanjangan dengan sistem otomasi tinggi guna menjaga konsistensi spesifikasi kimia dan fisik setiap ton pasir silika yang diproduksi.'
-                : 'Engineered for sustained operations with high-precision automation ensuring strict chemical and physical consistency across every ton produced.'}
+              {copy('capacityDetails')}
             </p>
           </div>
 
@@ -268,7 +263,7 @@ export default function OperationsPage() {
                 <span>{locale === 'id' ? 'Bagian 2: Infrastruktur & Fasilitas Pabrik' : 'Part 2: Infrastructure & Facilities'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Infrastruktur & Fasilitas Pabrik' : 'Plant Infrastructure & Facilities'}
+                {copy('facilitiesTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">

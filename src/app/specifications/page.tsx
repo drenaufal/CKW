@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   Droplets, Sparkles, Layers, Sliders, Settings2, 
   FlaskConical, Filter, SunMedium, ShieldCheck, Package, 
@@ -11,6 +11,7 @@ import Link from 'next/link';
 
 export default function SpecificationsPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('specifications');
 
   // Section 5: Varian Produk (Product Variants)
   const productVariants = [
@@ -107,15 +108,13 @@ export default function SpecificationsPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Produk & Kustomisasi Spesifikasi' : 'Products & Custom Specifications'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Produk & Kustomisasi Spesifikasi' : 'Products'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'PT. Cempaga Karya Wijaya memasok pasir silika olahan yang disesuaikan secara khusus (tailor-made) dengan kebutuhan teknis industri pelanggan.'
-              : 'PT. Cempaga Karya Wijaya supplies processed silica sand tailored to customer specifications for various industrial applications.'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -131,7 +130,7 @@ export default function SpecificationsPage() {
                 <span>{locale === 'id' ? 'Bagian 1: Varian Produk' : 'Part 1: Product Variants'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Varian Produk' : 'Product Variants'}
+                {copy('variantsTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -192,7 +191,7 @@ export default function SpecificationsPage() {
                 <span>{locale === 'id' ? 'Bagian 2: Parameter Kustomisasi' : 'Part 2: Customization Parameters'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Parameter Kustomisasi yang Dilayani' : 'Customization Parameters'}
+                {copy('customizationTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -240,17 +239,13 @@ export default function SpecificationsPage() {
           <div className="grid lg:grid-cols-3 gap-8 items-center relative z-10">
             <div className="lg:col-span-2 space-y-4">
               <span className="text-brand-gold-400 font-semibold text-xs uppercase tracking-widest block">
-                {locale === 'id' ? 'Konsultasi Spesifikasi Khusus' : 'Custom Specification Consultation'}
+                {copy('consultationTitle')}
               </span>
               <h3 className="font-display font-bold text-2xl md:text-3xl text-white">
-                {locale === 'id' 
-                  ? 'Butuh Spesifikasi Pasir Silika Khusus untuk Pabrik Anda?' 
-                  : 'Require Tailored Silica Specifications for Your Plant?'}
+                {copy('consultationIntro')}
               </h3>
               <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
-                {locale === 'id'
-                  ? 'Tim teknis laboratorium dan manajemen operasional kami siap memformulasikan pasir silika dengan komposisi kimia (SiO2, Fe2O3), kurva ayakan mesh, kelembapan, dan kemasan sesuai standar pabrik Anda.'
-                  : 'Our laboratory and plant technical team are prepared to formulate silica sand matching your precise chemical compositions (SiO2, Fe2O3), mesh sieve curves, moisture thresholds, and packaging standards.'}
+                {copy('consultationDetails')}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300 bg-brand-navy-900 px-3 py-1.5 rounded-lg border border-brand-navy-800">

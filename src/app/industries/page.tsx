@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   Layers, SunMedium, Factory, Grid, Leaf, 
   Building2, Filter, Flame, Cpu, CheckCircle2, 
@@ -10,6 +10,7 @@ import {
 
 export default function IndustriesPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('industries');
 
   // 9 Sektor Industri (Section 6: Industri yang Kami Layani)
   const industries = [
@@ -76,15 +77,13 @@ export default function IndustriesPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Sektor Industri Manufaktur' : 'Manufacturing Industry Sectors'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Industri yang Kami Layani' : 'Industries We Serve'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'Produk pasir silika kami mendukung berbagai industri manufaktur, termasuk:'
-              : 'Our silica sand products support numerous manufacturing industries, including:'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -100,7 +99,7 @@ export default function IndustriesPage() {
                 <span>{locale === 'id' ? '9 Sektor Industri Utama' : '9 Primary Industrial Sectors'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Sektor Industri Manufaktur Strategis' : 'Strategic Manufacturing Sectors'}
+                {copy('sectorsTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -110,9 +109,7 @@ export default function IndustriesPage() {
           </div>
 
           <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'Produk pasir silika kami mendukung berbagai industri manufaktur, termasuk:'
-              : 'Our silica sand products support numerous manufacturing industries, including:'}
+            {copy('sectorsIntro')}
           </p>
         </div>
 

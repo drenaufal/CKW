@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import Link from 'next/link';
 import { Search, Filter, ShieldCheck, Check, Copy, X } from 'lucide-react';
 import { ProductItem } from '@/services/dataStorage';
 
 export default function ProductsPage() {
   const { locale, products } = useAppContext();
+  const copy = useSiteCopy('products');
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -49,15 +50,13 @@ Inquiry & Sales: sales@cempagakaryawijaya.com | +62 536 4230046
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Katalog Pasir Silika Industri' : 'Industrial Quartz & Silica Catalog'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Katalog Pasir Silika Olahan' : 'Processed Silica Sand Catalog'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-2xl mx-auto text-sm md:text-base">
-            {locale === 'id' 
-              ? 'Tersedia beragam grade kemurnian tinggi dari kaca float, panel surya PV, pengecoran logam (foundry), hingga filtrasi air.' 
-              : 'Engineered high-purity grades for float glass, photovoltaic solar covers, foundry molds, and water filtration.'}
+            {copy('description')}
           </p>
         </div>
       </div>
