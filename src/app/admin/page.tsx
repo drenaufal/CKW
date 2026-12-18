@@ -5,9 +5,13 @@ import { useAppContext } from '@/context/AppContext';
 import { 
   Shield, LayoutDashboard, Package, MailOpen, Activity, 
   Settings, LogOut, CheckCircle, Plus, Edit, Trash2, Globe, Send, Bell,
-  Wrench, AlertTriangle, Power, Save, ExternalLink, RefreshCw, X
+  Wrench, AlertTriangle, Power, Save, ExternalLink, RefreshCw, X, ChevronDown
 } from 'lucide-react';
 import { ProductItem } from '@/services/dataStorage';
+import SiteContentEditor from '@/components/admin/SiteContentEditor';
+import { isSitePage, sitePages, type SitePage } from '@/lib/siteContent';
+
+const contentPages = Object.keys(sitePages).filter(isSitePage);
 
 export default function AdminPage() {
   const { 
@@ -30,6 +34,8 @@ export default function AdminPage() {
   } = useAppContext();
 
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [contentPage, setContentPage] = useState<SitePage>('home');
+  const [contentMenuOpen, setContentMenuOpen] = useState(false);
   
   // Login State
   const [username, setUsername] = useState('');
@@ -290,12 +296,13 @@ export default function AdminPage() {
     { id: 'maintenance', icon: Wrench, label: 'Mode Pemeliharaan' },
     { id: 'inquiries', icon: MailOpen, label: 'Inquiry RFQ & Leads' },
     { id: 'products', icon: Package, label: 'Katalog Produk' },
+    { id: 'content', icon: Edit, label: 'Konten Website' },
     { id: 'zoho', icon: Send, label: 'Integrasi Zoho' },
     { id: 'audit', icon: Activity, label: 'Audit Trail Logs' },
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-100 flex font-sans">
+    <div className="min-h-screen bg-neutral-100 flex flex-col md:flex-row font-sans">
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -306,7 +313,7 @@ export default function AdminPage() {
       )}
 
       {/* Admin Sidebar */}
-      <aside className="w-64 bg-brand-navy-950 text-neutral-300 flex flex-col shrink-0">
+      <aside className="w-full md:w-64 md:h-screen bg-brand-navy-950 text-neutral-300 flex flex-col shrink-0">
         <div className="h-20 flex items-center px-6 border-b border-brand-navy-900 gap-3">
           <div className="w-9 h-9 bg-brand-gold-500 rounded-lg flex items-center justify-center text-brand-navy-950 font-black">
             CKW
@@ -317,27 +324,67 @@ export default function AdminPage() {
           </div>
         </div>
         
-        <div className="flex-1 py-6 px-3 space-y-1">
-          {tabs.map(tab => (
-            <button 
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === tab.id 
-                  ? 'bg-brand-navy-900 border-l-4 border-brand-gold-500 text-white shadow-inner' 
-                  : 'text-neutral-400 hover:bg-brand-navy-900/60 hover:text-white border-l-4 border-transparent'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <tab.icon size={16} className={activeTab === tab.id ? 'text-brand-gold-400' : 'text-neutral-400'} />
-                <span>{tab.label}</span>
+        <nav aria-label="Menu admin" className="flex-1 min-h-0 max-h-72 md:max-h-none overflow-y-auto py-6 px-3 space-y-1">
+          {tabs.map((tab) => {
+            const isContentMenu = tab.id === 'content';
+            const active = activeTab === tab.id;
+            return (
+              <div key={tab.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isContentMenu) {
+                      setContentMenuOpen((open) => !open);
+                    } else {
+                      setActiveTab(tab.id);
+                    }
+                  }}
+                  aria-expanded={isContentMenu ? contentMenuOpen : undefined}
+                  aria-controls={isContentMenu ? 'admin-content-pages' : undefined}
+                  aria-current={!isContentMenu && active ? 'page' : undefined}
+                  className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
+                    active
+                      ? 'bg-brand-navy-900 border-l-4 border-brand-gold-500 text-white shadow-inner'
+                      : 'text-neutral-400 hover:bg-brand-navy-900/60 hover:text-white border-l-4 border-transparent'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <tab.icon size={16} className={active ? 'text-brand-gold-400' : 'text-neutral-400'} />
+                    {tab.label}
+                  </span>
+                  {tab.id === 'maintenance' && maintenanceConfig?.enabled && (
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  )}
+                  {isContentMenu && <ChevronDown size={14} aria-hidden="true" className={contentMenuOpen ? 'rotate-180' : undefined} />}
+                </button>
+                {isContentMenu && (
+                  <ul id="admin-content-pages" hidden={!contentMenuOpen} className="ml-6 my-1 space-y-0.5 border-l border-brand-navy-800 pl-2">
+                    {contentPages.map((page) => {
+                      const selected = active && contentPage === page;
+                      return (
+                        <li key={page}>
+                          <button
+                            type="button"
+                            aria-current={selected ? 'page' : undefined}
+                            onClick={() => {
+                              setContentPage(page);
+                              setActiveTab('content');
+                            }}
+                            className={`w-full rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${selected
+                              ? 'bg-brand-navy-800 text-brand-gold-400'
+                              : 'text-neutral-300 hover:bg-brand-navy-900 hover:text-white'}`}
+                          >
+                            {sitePages[page].label}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </div>
-              {tab.id === 'maintenance' && maintenanceConfig?.enabled && (
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              )}
-            </button>
-          ))}
-        </div>
+            );
+          })}
+        </nav>
 
         <div className="p-4 border-t border-brand-navy-900">
           <div className="mb-3 px-2 text-xs text-neutral-400">
@@ -355,7 +402,7 @@ export default function AdminPage() {
       </aside>
 
       {/* Main Area */}
-      <main className="flex-1 flex flex-col h-screen overflow-y-auto">
+      <main className="min-w-0 flex-1 flex flex-col md:h-screen md:overflow-y-auto">
         
         {/* Top Persistent Warning If Maintenance Mode is Active */}
         {maintenanceConfig?.enabled && (
@@ -375,10 +422,12 @@ export default function AdminPage() {
           </div>
         )}
 
-        <header className="h-16 bg-white border-b border-neutral-200 flex items-center justify-between px-8 shrink-0">
+        <header className="min-h-16 bg-white border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8 shrink-0">
           <div className="flex items-center gap-3">
             <span className="text-xs text-neutral-500 uppercase tracking-wider font-semibold">CMS Panel /</span>
-            <span className="text-sm font-bold text-brand-navy-950 capitalize">{activeTab}</span>
+            <span className="text-sm font-bold text-brand-navy-950 capitalize">
+              {activeTab === 'content' ? `Konten Website / ${sitePages[contentPage].label}` : activeTab}
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <a 
@@ -392,7 +441,7 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <div className="p-8 flex-1">
+        <div className="p-4 md:p-8 flex-1">
           {/* TAB: DASHBOARD */}
           {activeTab === 'dashboard' && (
             <div className="space-y-8">
@@ -888,6 +937,8 @@ export default function AdminPage() {
           )}
 
           {/* TAB: ZOHO INTEGRATION */}
+          {activeTab === 'content' && <SiteContentEditor page={contentPage} />}
+
           {activeTab === 'zoho' && (
             <div className="space-y-6">
               <div className="bg-white p-6 md:p-8 rounded-2xl border border-neutral-200 shadow-sm max-w-2xl">

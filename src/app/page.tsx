@@ -2,11 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useAppContext } from '@/context/AppContext';
+import { useSiteCopy } from '@/context/AppContext';
 import { ArrowRight, ShieldCheck, Factory, Settings, Ship } from 'lucide-react';
 
 export default function Home() {
-  const { locale } = useAppContext();
+  const copy = useSiteCopy('home');
 
   return (
     <div className="w-full">
@@ -21,32 +21,24 @@ export default function Home() {
             <div className="lg:col-span-9">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy-800 border border-brand-navy-700 text-brand-gold-400 text-sm font-medium mb-8">
                 <span className="w-2 h-2 rounded-full bg-brand-gold-500 animate-pulse"></span>
-                {locale === 'id' ? 'Produsen Pasir Silika Premium' : 'Premium Silica Sand Manufacturer'}
+                {copy('eyebrow')}
               </div>
               
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] tracking-tight mb-6">
-                {locale === 'id' ? (
-                  // <>Kemurnian Mineral untuk <span className="text-brand-gold-500">Masa Depan Industri</span></>
-                  <>PT. Cempaga Karya Wijaya</>
-                ) : (
-                  // <>Mineral Purity for the <span className="text-brand-gold-500">Industrial Future</span></>
-                  <>PT. Cempaga Karya Wijaya</>
-                )}
+                {copy('title')}
               </h1>
               
               <p className="text-lg md:text-xl text-neutral-300 leading-relaxed mb-10 max-w-2xl">
-                {locale === 'id' 
-                  ? 'Perusahaan pengolahan pasir silika modern yang didirikan untuk memenuhi permintaan yang terus meningkat akan pasir silika berkualitas premium di seluruh Indonesia dan pasar internasional.'
-                  : 'PT. Cempaga Karya Wijaya is a modern silica sand processing company established to serve the growing demand for premium quality silica sand throughout Indonesia and international markets.'}
+                {copy('description')}
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/products" className="inline-flex justify-center items-center gap-2 px-8 py-4 bg-brand-gold-500 hover:bg-brand-gold-400 text-brand-navy-950 font-bold rounded-xl transition-all shadow-lg hover:shadow-brand-gold-500/20">
-                  {locale === 'id' ? 'Lihat Produk' : 'View Products'}
+                  {copy('productsButton')}
                   <ArrowRight size={20} />
                 </Link>
                 <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-sm transition-all">
-                  {locale === 'id' ? 'Hubungi Sales' : 'Contact Sales'}
+                  {copy('salesButton')}
                 </Link>
               </div>
             </div>
@@ -83,7 +75,7 @@ export default function Home() {
               <Factory size={24} />
             </div>
             <h3 className="font-display font-bold text-3xl text-neutral-900 mb-1">50.000</h3>
-            <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">MT / {locale === 'id' ? 'Bulan' : 'Month'}</p>
+            <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">MT / {copy('capacityUnit')}</p>
             {/* <p className="text-sm text-neutral-500">
               {locale === 'id' ? 'Kapasitas Produksi' : 'Production Capacity'}
             </p> */}
@@ -94,7 +86,7 @@ export default function Home() {
               <ShieldCheck size={24} />
             </div>
             <h3 className="font-display font-bold text-3xl text-neutral-900 mb-1">6x</h3>
-            <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">{locale === 'id' ? 'Pemerosesan' : 'Processing'}</p>
+            <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">{copy('processingLabel')}</p>
             {/* <p className="text-sm text-neutral-500">
               {locale === 'id' ? 'Kualitas Kaca Lembaran' : 'Float Glass Grade'}
             </p> */}
@@ -106,7 +98,7 @@ export default function Home() {
             </div>
             <h3 className="font-display font-bold text-3xl text-neutral-900 mb-1">±10 KM</h3>
             <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">
-              {locale === 'id' ? 'Ke Pelabuhan' : 'To Seaport'}
+              {copy('portLabel')}
             </p>
             {/* <p className="text-sm text-neutral-500">
               {locale === 'id' ? 'Pelabuhan Laut Rembang' : 'Rembang Bulk Port'}
@@ -119,7 +111,7 @@ export default function Home() {
             </div>
             <h3 className="font-display font-bold text-3xl text-neutral-900 mb-1">9</h3>
             <p className="font-sans font-semibold text-brand-gold-600 text-sm uppercase tracking-wider mb-2">
-              {locale === 'id' ? 'Sektor Industri' : 'Industry Sectors'}
+              {copy('industryLabel')}
             </p>
             {/* <p className="text-sm text-neutral-500">
               {locale === 'id' ? 'Aplikasi Khusus' : 'Specialized Applications'}
@@ -134,20 +126,16 @@ export default function Home() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-neutral-900 mb-6 leading-tight">
-              {locale === 'id' ? 'Pengolahan Mineral Terintegrasi' : 'Integrated Mineral Processing'}
+              {copy('overviewTitle')}
             </h2>
             <p className="text-lg text-neutral-600 mb-6 leading-relaxed">
-              {locale === 'id' 
-                ? 'Berlokasi strategis di Rembang, Jawa Tengah, pabrik pengolahan kami yang baru dibangun menggabungkan teknologi pencucian, pemurnian, pencampuran, dan pemisahan ukuran yang canggih.'
-                : 'Strategically located in Rembang, Central Java, our newly built processing plant incorporates advanced washing, purification, blending, and size separation technologies.'}
+              {copy('overviewPlant')}
             </p>
             <p className="text-lg text-neutral-600 mb-8 leading-relaxed">
-              {locale === 'id'
-                ? 'Pabrik kami didirikan oleh tim manajemen berpengalaman dengan keahlian luas di bidang penambangan silika, pengolahan mineral, pemasaran domestik, dan ekspor internasional. Kombinasi pengetahuan teknis pengalaman operasional dan ini memungkinkan kami untuk secara konsisten memasok produk yang memenuhi persyaratan kualitas dari industri yang menuntut.'
-                : 'Our plant has been established by an experienced management team with extensive expertise in silica mining, mineral processing, domestic marketing, and international exports. This combination of technical knowledge and operational experience enables us to consistently supply products that meet the quality requirements of demanding industries.'}
+              {copy('overviewTeam')}
             </p>
             <Link href="/about" className="inline-flex items-center font-semibold text-brand-blue-600 hover:text-brand-gold-600 transition-colors">
-              {locale === 'id' ? 'Pelajari Lebih Lanjut Tentang Kami' : 'Learn More About Us'}
+              {copy('aboutButton')}
               <ArrowRight size={18} className="ml-2" />
             </Link>
           </div>

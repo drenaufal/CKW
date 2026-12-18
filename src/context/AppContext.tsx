@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 import { dataStorage, ProductItem, InquiryItem, AuditLog, ZohoIntegrationLog, MaintenanceConfig } from "@/services/dataStorage";
+import { sitePages, type BilingualText, type ContentFields, type SiteContent, type SitePage } from "@/lib/siteContent";
 
 export interface AdminUser {
   id?: number | string;
@@ -13,6 +14,10 @@ export interface AdminUser {
 interface AppContextType {
   locale: "id" | "en";
   setLocale: (locale: "id" | "en") => void;
+  siteContent: SiteContent;
+  contentStatus: 'loading' | 'ready' | 'error';
+  refreshSiteContent: () => Promise<void>;
+  saveSiteContent: (page: SitePage, fields: ContentFields) => Promise<void>;
   products: ProductItem[];
   setProducts: (products: ProductItem[]) => void;
   inquiries: InquiryItem[];
@@ -155,6 +160,8 @@ const defaultProducts: ProductItem[] = [
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<"id" | "en">("id");
+  const [siteContent, setSiteContent] = useState<SiteContent>({});
+  const [contentStatus, setContentStatus] = useState<AppContextType['contentStatus']>('loading');
   const [products, setProductsState] = useState<ProductItem[]>(defaultProducts);
   const [inquiries, setInquiriesState] = useState<InquiryItem[]>([]);
   const [auditLogs, setAuditLogsState] = useState<AuditLog[]>([]);
@@ -162,6 +169,47 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUserState] = useState<AdminUser | null>(null);
   const [maintenanceConfig, setMaintenanceConfigState] = useState<MaintenanceConfig>(defaultMaintenanceConfig);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  const loadSiteContent = useCallback((signal?: AbortSignal) => {
+    return fetch('/api/content', { cache: 'no-store', signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Gagal memuat konten situs.');
+        return response.json();
+      })
+      .then(({ content }: { content: SiteContent }) => {
+        if (signal?.aborted) return;
+        setSiteContent(content);
+        setContentStatus('ready');
+      })
+      .catch(() => {
+        if (!signal?.aborted) setContentStatus('error');
+      });
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadSiteContent(controller.signal);
+    return () => controller.abort();
+  }, [loadSiteContent]);
+
+  const refreshSiteContent = () => {
+    setContentStatus('loading');
+    return loadSiteContent();
+  };
+
+  const saveSiteContent = async (page: SitePage, fields: ContentFields) => {
+    const response = await fetch('/api/content', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page, fields }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Gagal menyimpan konten situs.');
+    setSiteContent((previous) => ({
+      ...previous,
+      [page]: { ...previous[page], ...data.fields },
+    }));
+  };
 
   // 1. Initial Load: Ambil preferensi non-sensitif dari localStorage & sinkronkan data server
   useEffect(() => {
@@ -393,6 +441,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         locale,
         setLocale,
+        siteContent,
+        contentStatus,
+        refreshSiteContent,
+        saveSiteContent,
         products,
         setProducts,
         inquiries,
@@ -426,4 +478,12 @@ export function useAppContext() {
     throw new Error("useAppContext must be used within an AppProvider");
   }
   return context;
+}
+
+export function useSiteCopy<Page extends SitePage>(page: Page) {
+  const { locale, siteContent } = useAppContext();
+  const fields: Record<string, { defaultValue: BilingualText }> = sitePages[page].fields;
+
+  return (field: Extract<keyof (typeof sitePages)[Page]['fields'], string>) =>
+    (siteContent[page]?.[field] ?? fields[field].defaultValue)[locale];
 }

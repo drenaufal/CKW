@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState, FormEvent, Suspense } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { Mail, Phone, MapPin, Send, MessageCircle, CheckCircle2, ShieldCheck, Clock } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
 function ContactFormContent() {
   const { locale, products, addInquiry } = useAppContext();
+  const copy = useSiteCopy('contact');
   const searchParams = useSearchParams();
   const initialProduct = searchParams.get('product') || '';
   
@@ -74,12 +75,10 @@ function ContactFormContent() {
             {locale === 'id' ? 'Layanan Penjualan & Dukungan' : 'Commercial Desk & Sales'}
           </span>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-neutral-900 mb-4">
-            {locale === 'id' ? 'Kontak Komersial' : 'Direct Inquiry Desk'}
+            {copy('salesTitle')}
           </h2>
           <p className="text-neutral-600 text-sm leading-relaxed mb-6">
-            {locale === 'id' 
-              ? 'Konsultasikan kebutuhan pasir silika, spesifikasi mesh, jadwal pengiriman, atau permintaan Certificate of Analysis (COA) dengan sales engineer kami.'
-              : 'Consult your silica specifications, required particle sizes, delivery timetables, or sample assay certificates directly with our sales desk.'}
+            {copy('salesIntro')}
           </p>
         </div>
 
@@ -315,7 +314,7 @@ function ContactFormContent() {
 }
 
 export default function ContactPage() {
-  const { locale } = useAppContext();
+  const copy = useSiteCopy('contact');
 
   return (
     <div className="w-full bg-neutral-50">
@@ -323,15 +322,13 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542385151-efd9000785a0?q=80&w=2070')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Hubungi Tim Komersial' : 'Commercial Sales & RFQ'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Kontak & Permintaan Penawaran' : 'Contact & Commercial RFQ'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-2xl mx-auto text-sm md:text-base">
-            {locale === 'id'
-              ? 'Dapatkan penawaran harga kompetitif, spesifikasi teknis ASTM, dan koordinasi sampel uji coba.'
-              : 'Secure competitive volume quotations, ASTM specification sheets, and trial batch dispatch.'}
+            {copy('description')}
           </p>
         </div>
       </div>

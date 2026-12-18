@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   MapPin, Route, Anchor, Compass, 
   ArrowRight, Building2
@@ -10,6 +10,7 @@ import Link from 'next/link';
 
 export default function LocationPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('location');
 
   // 3 Poin Utama Letak Pabrik Pengolahan (Section 2)
   const locationPillars = [
@@ -46,15 +47,13 @@ export default function LocationPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542385151-efd9000785a0?q=80&w=2070')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Keunggulan Geografis & Logistik' : 'Geographical & Logistics Advantage'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Lokasi Strategis' : 'Strategic Location'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'PT. Cempaga Karya Wijaya memiliki lokasi yang sangat menguntungkan yang memberikan manfaat operasional dan logistik yang signifikan.'
-              : 'PT. Cempaga Karya Wijaya enjoys a highly advantageous location that provides significant operational and logistical benefits.'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -70,7 +69,7 @@ export default function LocationPage() {
                 <span>{locale === 'id' ? 'Letak Pabrik Pengolahan' : 'Processing Plant Location'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Letak Pabrik Pengolahan' : 'Processing Plant Location'}
+                {copy('plantTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -132,14 +131,10 @@ export default function LocationPage() {
             <div className="lg:col-span-5 p-8 md:p-10 lg:p-12 space-y-6">
               <div className="space-y-5 text-neutral-700 text-sm md:text-base leading-relaxed border-l-2 border-brand-gold-500/60 pl-5">
                 <p>
-                  {locale === 'id'
-                    ? 'Lokasi strategis ini memungkinkan transportasi bahan baku yang efisien dari Kalimantan Tengah dan sekaligus menyediakan pendistribusian produk pasir silika jadi, yang ekonomis kepada pelanggan di seluruh Jawa dan tujuan ekspor luar negeri.'
-                    : 'This strategic location enables efficient transportation of raw materials from Central Kalimantan while providing economical distribution of finished silica sand products to customers throughout Java and overseas export destinations.'}
+                  {copy('transport')}
                 </p>
                 <p className="font-medium text-brand-navy-950">
-                  {locale === 'id'
-                    ? 'Jarak yang dekat dengan Pelabuhan Rembang secara signifikan mengurangi biaya transportasi baik untuk bahan baku yang masuk maupun pengiriman ekspor keluar.'
-                    : 'The close proximity to Rembang Port significantly reduces transportation costs for both inbound raw materials and outbound export shipments.'}
+                  {copy('port')}
                 </p>
               </div>
 

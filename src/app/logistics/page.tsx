@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext, useSiteCopy } from '@/context/AppContext';
 import { 
   Ship, Truck, Anchor, Factory, MapPin, 
   ShieldCheck, GitMerge, Users, Award, Zap, 
@@ -11,6 +11,7 @@ import Link from 'next/link';
 
 export default function LogisticsPage() {
   const { locale } = useAppContext();
+  const copy = useSiteCopy('logistics');
 
   // 10 Keunggulan Kompetitif Utama (Section 7)
   const competitiveAdvantages = [
@@ -83,15 +84,13 @@ export default function LogisticsPage() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1586528116311-ad8ed7c50a30?q=80&w=2070')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <span className="font-sans font-semibold text-brand-gold-500 tracking-widest uppercase text-xs md:text-sm mb-3 block">
-            {locale === 'id' ? 'Logistik, Distribusi & Keunggulan Kompetitif' : 'Logistics, Distribution & Competitive Edge'}
+            {copy('eyebrow')}
           </span>
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-4">
-            {locale === 'id' ? 'Logistik & Distribusi' : 'Logistics & Distribution'}
+            {copy('title')}
           </h1>
           <p className="text-neutral-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            {locale === 'id'
-              ? 'Logistik yang efisien merupakan salah satu keunggulan kompetitif utama kami.'
-              : 'Efficient logistics are one of our major competitive advantages.'}
+            {copy('description')}
           </p>
         </div>
       </div>
@@ -107,7 +106,7 @@ export default function LogisticsPage() {
                 <span>{locale === 'id' ? 'Bagian 1: Rantai Pasok Terpadu' : 'Part 1: Integrated Supply Chain'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Manajemen Logistik & Rantai Pasok' : 'Logistics Management & Supply Chain'}
+                {copy('supplyTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
@@ -135,9 +134,7 @@ export default function LogisticsPage() {
                 </h3>
 
                 <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-                  {locale === 'id'
-                    ? 'Pasir silika premium diangkut dari Kalimantan Tengah ke Pelabuhan Rembang berdasarkan perjanjian pasokan jangka panjang.'
-                    : 'Premium silica sand is transported from Central Kalimantan to Rembang Port under long-term supply arrangements.'}
+                  {copy('inbound')}
                 </p>
               </div>
 
@@ -173,9 +170,7 @@ export default function LogisticsPage() {
                         {locale === 'id' ? 'Pengiriman Darat' : 'Overland Delivery'}
                       </h4>
                       <p className="text-neutral-600 text-xs md:text-sm leading-relaxed">
-                        {locale === 'id'
-                          ? 'Produk dikirim melalui jalan darat menggunakan truk dengan kapasitas hingga 40 metrik ton langsung ke fasilitas pelanggan.'
-                          : 'Products are delivered by road using trucks with capacities of up to 40 metric tons directly to customer facilities.'}
+                        {copy('overland')}
                       </p>
                     </div>
                   </div>
@@ -189,9 +184,7 @@ export default function LogisticsPage() {
                         {locale === 'id' ? 'Pengiriman Ekspor' : 'Export Shipments'}
                       </h4>
                       <p className="text-neutral-600 text-xs md:text-sm leading-relaxed">
-                        {locale === 'id'
-                          ? 'Pengiriman ekspor juga dapat ditangani secara efisien melalui Pelabuhan Rembang terdekat, meminimalkan biaya transportasi darat.'
-                          : 'Export shipments can also be efficiently handled through nearby Rembang Port, minimizing inland transportation costs.'}
+                        {copy('export')}
                       </p>
                     </div>
                   </div>
@@ -216,7 +209,7 @@ export default function LogisticsPage() {
                 <span>{locale === 'id' ? 'Bagian 2: Nilai Tambah Strategis' : 'Part 2: Strategic Value'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
-                {locale === 'id' ? 'Keunggulan Kompetitif Kami' : 'Our Competitive Advantages'}
+                {copy('advantagesTitle')}
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs md:text-sm text-neutral-500">
