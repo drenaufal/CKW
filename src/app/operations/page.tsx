@@ -124,7 +124,7 @@ export default function OperationsPage() {
     {
       num: '12',
       icon: FlaskConical,
-      title_id: 'Fasilitas Pengendalian Mutu (QC Laboratory)',
+      title_id: 'Laboratorium pengujian kualitas & fasilitas pengendalian',
       title_en: 'Quality testing lab & control facilities'
     }
   ];
@@ -315,44 +315,44 @@ export default function OperationsPage() {
               </div>
               <h3 className="font-display font-bold text-2xl md:text-3xl text-white mb-3">
                 {locale === 'id' 
-                  ? 'Tujuan & Proses Pengolahan Pasir Silika' 
+                  ? 'Teknik Operasional & Pemrosesan' 
                   : 'Operations & Processing Techniques'}
               </h3>
               <p className="text-neutral-300 text-sm md:text-base leading-relaxed max-w-4xl">
                 {locale === 'id'
-                  ? 'Tujuan utama PT. Cempaga Karya Wijaya adalah menghasilkan produk pasir silika yang konsisten dan berkualitas tinggi melalui teknik pengolahan yang canggih.'
+                  ? 'Di PT. Cempaga Karya Wijaya, kami berkomitmen untuk memproduksi pasir silika olahan berkualitas tinggi melalui teknik pemrosesan yang dikontrol dengan cermat serta manajemen kualitas yang ketat di setiap tahapan produksi.Operasional pemrosesan kami dirancang untuk meningkatkan kualitas produk, menjamin konsistensi, dan menghadirkan pasir silika yang memenuhi kebutuhan spesifik pelanggan kami di berbagai aplikasi industri.'
                   : 'At PT. Cempaga Karya Wijaya, we are committed to producing high-quality processed silica sand through carefully controlled processing techniques and stringent quality management at every stage of production. Our processing operations are designed to enhance product quality, ensure consistency, and deliver silica sand that meets the specific requirements of our customers across various industrial applications.'}
               </p>
             </div>
 
             <div>
               <h4 className="font-display font-semibold text-lg text-brand-gold-400 mb-4">
-                {locale === 'id' ? 'Rangkaian proses kami meliputi:' : 'Our production process involves the following key stages:'}
+                {locale === 'id' ? 'Proses produksi kami mencakup tahapan-tahapan utama berikut:' : 'Our production process involves the following key stages:'}
               </h4>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
                   {
-                    id: 'Pencampuran pasir silika premium asal Kalimantan Tengah dengan pasir silika lokal pilihan dari wilayah Rembang.',
+                    id: 'Pencampuran Bahan Baku – Menggabungkan pasir silika berkualitas premium yang bersumber dari Kalimantan Tengah dengan pasir silika lokal pilihan dari wilayah Rembang untuk mencapai karakteristik produk yang diinginkan.',
                     en: 'Raw Material Blending – Combining premium-quality silica sand sourced from Central Kalimantan with carefully selected local silica sand from the Rembang region to achieve the desired product characteristics.'
                   },
                   {
-                    id: 'Pencucian untuk menghilangkan kotoran dan lempung.',
+                    id: 'Pencucian – Menghilangkan tanah liat, kotoran, dan pengotor lain yang tidak diinginkan melalui proses pencucian yang terkontrol.',
                     en: 'Washing – Removing clay, dirt, and other unwanted impurities through a controlled washing process.'
                   },
                   {
-                    id: 'Pemurnian untuk mencapai kualitas silika yang lebih tinggi.',
+                    id: 'Pemurnian – Pemrosesan lebih lanjut untuk meningkatkan kualitas silika dan mengurangi sisa pengotor sesuai dengan spesifikasi produk yang disyaratkan.',
                     en: 'Purification – Further processing to improve silica quality and reduce residual impurities in accordance with the required product specifications.'
                   },
                   {
-                    id: 'Pemisahan ukuran dan pemilahan (grading) presisi sesuai spesifikasi pelanggan.',
+                    id: 'Penentuan Ukuran & Klasifikasi (Sizing & Grading) – Mengklasifikasikan pasir silika secara presisi ke dalam berbagai ukuran partikel dan tingkatan (grade) untuk memenuhi kebutuhan spesifik setiap pelanggan.',
                     en: 'Sizing & Grading – Precisely classifying silica sand into different particle sizes and grades to meet individual customer requirements.'
                   },
                   {
-                    id: 'Pengendalian mutu (quality control) di setiap tahap produksi.',
+                    id: 'Pengendalian Kualitas (Quality Control) – Melakukan pemeriksaan kualitas di sepanjang proses produksi untuk menjaga konsistensi produk dan memastikan kepatuhan terhadap spesifikasi yang telah disepakati.',
                     en: 'Quality Control – Conducting quality checks throughout the production process to maintain product consistency and ensure compliance with agreed specifications.'
                   },
                   {
-                    id: 'Pengiriman produk jadi langsung kepada pelanggan.',
+                    id: 'Penanganan & Pengiriman Produk – Menyiapkan produk jadi untuk dikirim serta mengoordinasikan pengiriman kepada pelanggan, baik di pasar domestik maupun internasional.',
                     en: 'Product Handling & Delivery – Preparing finished products for dispatch and coordinating delivery to customers in domestic and international markets.'
                   }
                 ].map((step, idx) => (
@@ -368,11 +368,11 @@ export default function OperationsPage() {
 
             <div className="pt-6 border-t border-brand-navy-800/80 bg-brand-navy-900/50 p-6 rounded-2xl border">
               <span className="text-xs font-bold text-brand-gold-400 uppercase tracking-wider block mb-2">
-                {locale === 'id' ? 'Kemitraan Bahan Baku Terjamin' : 'Reliable Raw Material Supply'}
+                {locale === 'id' ? 'Pasokan Bahan Baku yang Andal' : 'Reliable Raw Material Supply'}
               </span>
               <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
                 {locale === 'id'
-                  ? 'Perusahaan mempertahankan perjanjian pasokan bahan baku jangka panjang dengan PT. Cempaga Surya Timur, sebuah perusahaan penambangan pasir silika terkemuka di Kalimantan Tengah. Pemilik PT. Cempaga Surya Timur juga merupakan pemegang saham di PT. Cempaga Karya Wijaya, memastikan akses yang aman, andal, dan berkelanjutan terhadap sumber daya pasir silika premium.'
+                  ? 'PT. Cempaga Karya Wijaya memiliki perjanjian pasokan bahan baku jangka panjang dengan PT. Cempaga Surya Timur, sebuah perusahaan pertambangan pasir silika yang mapan di Kalimantan Tengah.Kedua perusahaan ini juga memiliki pemegang saham yang sama, yang menjadi landasan tambahan bagi penyelarasan bisnis dan koordinasi operasional. Hubungan strategis ini mendukung akses perusahaan terhadap pasokan pasir silika berkualitas yang konsisten, serta memperkuat kemampuan perusahaan dalam merencanakan produksi dan memenuhi kebutuhan pelanggan secara andal. Melalui pengaturan pasokan ini, PT. Cempaga Karya Wijaya berupaya menjaga basis pasokan bahan baku yang dapat diandalkan guna mendukung kapasitas produksi, pertumbuhan bisnis, serta komitmen jangka panjang kepada pelanggan.'
                   : 'PT. Cempaga Karya Wijaya maintains a long-term raw material supply agreement with PT. Cempaga Surya Timur, an established silica sand mining company in Central Kalimantan. The two companies also share common shareholders, providing an additional foundation for business alignment and operational coordination. This strategic relationship supports the companys access to a consistent supply of quality silica sand and strengthens its ability to plan production and fulfil customer requirements reliably. Through this supply arrangement, PT. Cempaga Karya Wijaya aims to maintain a dependable raw material supply base to support its production capacity, business growth, and long-term customer commitments.'}
               </p>
             </div>
