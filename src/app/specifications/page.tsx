@@ -72,7 +72,7 @@ export default function SpecificationsPage() {
       icon: Filter,
       title_id: 'Distribusi Ukuran Partikel',
       title_en: 'Particle size distribution',
-      desc_id: 'Mesh 30–100, 40–120, AFS fineness, dll.',
+      desc_id: 'Mesh 24 hingga 140, Mesh 30 hingga 140, Mesh 40 hingga 140, tingkat kehalusan AFS, serta sesuai dengan permintaan khusus dari klien.',
       desc_en: 'Mesh 24 to 140, Mesh 30 to 140, Mesh 40 to 140, AFS fineness, and as per the special requests of the clients.'
     },
     {
@@ -80,7 +80,7 @@ export default function SpecificationsPage() {
       icon: SunMedium,
       title_id: 'Kandungan Kelembapan',
       title_en: 'Moisture content',
-      desc_id: 'Kering oven/kiln (≤ 0.1% - 0.2%) atau lembap alami.',
+      desc_id: 'Kadar air alami setelah dicuci dan dibersihkan: 3,0% hingga 5,0%.',
       desc_en: '3.0% to 5.0% washed cleaned natural mositure content.'
     },
     {

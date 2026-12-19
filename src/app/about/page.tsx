@@ -188,37 +188,37 @@ export default function AboutPage() {
               {
                 title_id: 'Integritas',
                 title_en: 'Integrity',
-                desc_id: 'Menjalankan bisnis dengan jujur, beretika, dan transparan.',
+                desc_id: 'Kami menjalankan bisnis dengan kejujuran, transparansi, akuntabilitas, dan standar etika tertinggi.',
                 desc_en: 'We conduct our business with honesty, transparency, accountability, and the highest ethical standards.'
               },
               {
-                title_id: 'Peningkatan Berkelanjutan',
+                title_id: 'Keunggulan',
                 title_en: 'Excellence',
-                desc_id: 'Terus berinvestasi dalam teknologi pengolahan modern, pengembangan SDM, dan keunggulan operasional.',
+                desc_id: 'Kami berkomitmen untuk menghadirkan kualitas produk yang unggul serta senantiasa melampaui ekspektasi industri maupun pelanggan.',
                 desc_en: 'We are committed to delivering superior product quality and consistently exceeding industry and customer expectations.'
               },              
               {
-                title_id: 'Kualitas',
+                title_id: 'Keandalan',
                 title_en: 'Reliability',
-                desc_id: 'Berkomitmen menghadirkan produk yang secara konsisten memenuhi atau melampaui harapan pelanggan.',
+                desc_id: 'Kami memenuhi komitmen melalui pasokan yang dapat diandalkan, kinerja yang konsisten, dan layanan profesional.',
                 desc_en: 'We honour our commitments through dependable supply, consistent performance, and professional service.'
               },
               {
-                title_id: 'Keamanan (K3)',
+                title_id: 'Keselamatan & Keberlanjutan',
                 title_en: 'Safety & Sustainability',
-                desc_id: 'Memprioritaskan keselamatan dan kesejahteraan karyawan, kontraktor, dan pengunjung di area operasional.',
+                desc_id: 'Kami memprioritaskan kesejahteraan karyawan, menjaga lingkungan, serta beroperasi secara bertanggung jawab demi kepentingan generasi mendatang.',
                 desc_en: 'We prioritise the wellbeing of our people, protect the environment, and operate responsibly for the benefit of future generations'
               },
               {
-                title_id: 'Keandalan',
+                title_id: 'Kerja Sama Tim ',
                 title_en: 'Teamwork',
-                desc_id: 'Menyediakan pasokan stabil yang dapat diandalkan dan memastikan pengiriman tepat waktu untuk setiap pelanggan.',
+                desc_id: 'Kami mendorong kolaborasi, rasa saling menghormati, dan tanggung jawab bersama, dengan menyadari bahwa sumber daya manusia merupakan kunci keberhasilan kami.',
                 desc_en: 'We foster collaboration, mutual respect, and shared responsibility, recognising that our people are fundamental to our success.'
               },
               {
-                title_id: 'Kerja Sama',
-                title_en: 'Innovation & Continuous Improvement ',
-                desc_id: 'Percaya bahwa kolaborasi erat dan sikap saling menghormati menciptakan kesuksesan yang berkelanjutan.',
+                title_id: 'Inovasi & Perbaikan Berkelanjutan',
+                title_en: 'Innovation & Continuous Improvement',
+                desc_id: 'Kami merangkul inovasi, berinvestasi pada teknologi dan sumber daya manusia, serta terus menyempurnakan proses kerja demi mencapai keunggulan operasional.',
                 desc_en: 'We embrace innovation, invest in technology and people, and continuously improve our processes to achieve operational excellence.'
               }
             ].map((val, idx) => (

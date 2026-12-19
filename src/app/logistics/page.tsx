@@ -157,7 +157,7 @@ export default function LogisticsPage() {
                 </div>
 
                 <h3 className="font-display font-bold text-xl md:text-2xl text-brand-navy-950 mb-4">
-                  {locale === 'id' ? 'Produk Jadi' : 'Finished Product Delivery & Distribution'}
+                  {locale === 'id' ? 'Pengiriman & Distribusi Produk Jadi' : 'Finished Product Delivery & Distribution'}
                 </h3>
 
                 <div className="space-y-4">
@@ -167,7 +167,7 @@ export default function LogisticsPage() {
                     </div>
                     <div>
                       <h4 className="font-display font-bold text-sm md:text-base text-neutral-900 mb-1">
-                        {locale === 'id' ? 'Pengiriman Darat' : 'Overland Delivery'}
+                        {locale === 'id' ? 'Pengiriman Jalur Darat' : 'Overland Delivery'}
                       </h4>
                       <p className="text-neutral-600 text-xs md:text-sm leading-relaxed">
                         {copy('overland')}
