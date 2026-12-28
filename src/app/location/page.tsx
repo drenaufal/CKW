@@ -66,7 +66,7 @@ export default function LocationPage() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue-50 text-brand-blue-600 text-xs font-semibold mb-3">
                 <MapPin size={14} />
-                <span>{locale === 'id' ? 'Letak Pabrik Pengolahan' : 'Processing Plant Location'}</span>
+                <span>{locale === 'id' ? 'Lokasi Pabrik' : 'Plant Location'}</span>
               </div>
               <h2 className="font-display font-bold text-2xl md:text-4xl text-neutral-900">
                 {copy('plantTitle')}
@@ -130,7 +130,7 @@ export default function LocationPage() {
 
             <div className="lg:col-span-5 p-8 md:p-10 lg:p-12 space-y-6">
               <div className="space-y-5 text-neutral-700 text-sm md:text-base leading-relaxed border-l-2 border-brand-gold-500/60 pl-5">
-                <p>
+                <p className="font-medium text-brand-navy-950">
                   {copy('transport')}
                 </p>
                 <p className="font-medium text-brand-navy-950">
